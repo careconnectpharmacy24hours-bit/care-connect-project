@@ -6,35 +6,43 @@
     <title>Care Connect | Cart</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Checkout Modal/Container Styling */
-        .checkout-modal {
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .item-meta {
+            font-size: 12.5px;
+            color: #64748b;
+            margin-left: 8px;
+        }
+        .last-bill-bar {
             display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            justify-content: center; align-items: center;
-            z-index: 1000;
+            margin-top: 18px;
+            padding: 14px 16px;
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 10px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
-        .checkout-content {
-            background: white; padding: 30px; border-radius: 12px;
-            width: 100%; max-width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        .last-bill-bar.show {
+            display: flex;
         }
-        .checkout-content h3 { color: #007bff; margin-top: 0; margin-bottom: 20px; text-align: center; }
-        .form-input {
-            width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd;
-            border-radius: 6px; box-sizing: border-box; font-size: 14px;
+        .last-bill-bar span {
+            color: #166534;
+            font-size: 14px;
+            font-weight: 600;
         }
-        .payment-option {
-            display: block; margin-bottom: 12px; font-size: 15px; cursor: pointer;
-        }
-        .payment-option input { margin-right: 10px; }
-        .modal-btns { display: flex; justify-content: space-between; margin-top: 20px; }
     </style>
 </head>
 <body>
 
     <!-- Navigation Menu -->
-   <nav class="navbar">
+    <nav class="navbar">
         <a href="home.html" class="nav-logo" style="display: flex; align-items: center; text-decoration: none; color: white;">
             <img src="image/logo2.png" alt="Care Connect Logo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 12px;">
             <span style="font-weight: bold; font-size: 20px; letter-spacing: 0.5px;">CARE CONNECT</span>
@@ -48,62 +56,65 @@
             <li><a href="account.html">My Account</a></li>
         </ul>
     </nav>
+
     <!-- Cart Content -->
     <div class="cart-container">
         <h2>Your Shopping Cart</h2>
-        
+
         <div id="cart-items" class="cart-items-list">
             <!-- JavaScript will automatically inject the selected medicines here -->
         </div>
 
         <div class="cart-summary">
             <h3>Total: ₹<span id="cart-total">0.00</span></h3>
-            <button class="btn-primary checkout-btn" onclick="openAddressModal()">Proceed to Checkout</button>
+            <button class="btn-primary checkout-btn" onclick="startBillingCheckout()">Proceed to Checkout</button>
             <button class="btn-secondary clear-btn" onclick="clearCart()">Clear Cart</button>
         </div>
-    </div>
 
-    <!-- STEP 1: Address Modal Form -->
-    <div id="address-modal" class="checkout-modal">
-        <div class="checkout-content">
-            <h3>Enter Delivery Address</h3>
-            <input type="text" id="cust-name" class="form-input" placeholder="Full Name" required>
-            <input type="text" id="cust-phone" class="form-input" placeholder="Phone Number" required>
-            <textarea id="cust-address" class="form-input" rows="3" placeholder="Street Address, City, Pincode" required></textarea>
-            
-            <div class="modal-btns">
-                <button class="btn-secondary" onclick="closeModals()">Cancel</button>
-                <button class="btn-primary" onclick="proceedToPayment()">Proceed to Payment</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- STEP 2: Payment Method Modal Form -->
-    <div id="payment-modal" class="checkout-modal">
-        <div class="checkout-content">
-            <h3>Select Payment Method</h3>
-            
-            <label class="payment-option"><input type="radio" name="payment" value="UPI"> UPI ID / QR</label>
-            <label class="payment-option"><input type="radio" name="payment" value="GooglePay"> Google Pay</label>
-            <label class="payment-option"><input type="radio" name="payment" value="PhonePe"> PhonePe</label>
-            <label class="payment-option"><input type="radio" name="payment" value="Paytm"> Paytm</label>
-            <label class="payment-option"><input type="radio" name="payment" value="NetBanking"> Net Banking</label>
-            <label class="payment-option"><input type="radio" name="payment" value="COD" checked> Cash on Delivery (COD)</label>
-
-            <div class="modal-btns">
-                <button class="btn-secondary" onclick="openAddressModal()">Back</button>
-                <button class="btn-primary" onclick="completeCheckout()">Pay & Complete Order</button>
-            </div>
+        <!-- Appears after payment so the customer can re-download their latest PDF bill anytime -->
+        <div id="last-bill-bar" class="last-bill-bar">
+            <span id="last-bill-text">Latest Bill Ready</span>
+            <button type="button" class="btn-primary" style="padding: 8px 16px; font-size: 13.5px;" onclick="downloadLastBillAgain()">
+                ⬇️ Download Last Bill PDF
+            </button>
         </div>
     </div>
 
     <script>
         window.onload = function() {
             displayCart();
+            updateLastBillBanner();
         };
 
+        // Groups duplicate medicines neatly while keeping different medicines on separate rows
+        function getGroupedCart() {
+            let rawCart = JSON.parse(localStorage.getItem('careConnectCart')) || [];
+            let grouped = [];
+
+            rawCart.forEach((item) => {
+                let name = item.name || "Medicine";
+                let unitPrice = Number(item.price) || 0;
+                let qty = Number(item.qty || item.quantity || 1);
+
+                let existing = grouped.find(m => m.name === name && m.price === unitPrice);
+                if (existing) {
+                    existing.qty += qty;
+                } else {
+                    grouped.push({
+                        name: name,
+                        price: unitPrice,
+                        qty: qty,
+                        mfgDate: item.mfgDate || "",
+                        expDate: item.expDate || ""
+                    });
+                }
+            });
+
+            return grouped;
+        }
+
         function displayCart() {
-            let cart = JSON.parse(localStorage.getItem('careConnectCart')) || [];
+            let cart = getGroupedCart();
             let cartDiv = document.getElementById("cart-items");
             let totalSpan = document.getElementById("cart-total");
             let total = 0;
@@ -117,14 +128,18 @@
             }
 
             cart.forEach((item) => {
+                let lineTotal = item.price * item.qty;
                 let itemDiv = document.createElement("div");
                 itemDiv.className = "cart-item";
                 itemDiv.innerHTML = `
-                    <span class="item-name">${item.name}</span>
-                    <span class="item-price">₹${item.price.toFixed(2)}</span>
+                    <span class="item-name">
+                        ${item.name}
+                        ${item.qty > 1 ? `<span class="item-meta">(x${item.qty})</span>` : ""}
+                    </span>
+                    <span class="item-price">₹${lineTotal.toFixed(2)}</span>
                 `;
                 cartDiv.appendChild(itemDiv);
-                total += item.price;
+                total += lineTotal;
             });
 
             totalSpan.innerText = total.toFixed(2);
@@ -135,53 +150,52 @@
             displayCart();
         }
 
-        function openAddressModal() {
-            let cart = JSON.parse(localStorage.getItem('careConnectCart')) || [];
-            if(cart.length === 0) {
-                alert("Your cart is empty!");
-                return;
-            }
-            closeModals();
-            document.getElementById("address-modal").style.display = "flex";
-        }
-
-        function proceedToPayment() {
-            const name = document.getElementById("cust-name").value;
-            const phone = document.getElementById("cust-phone").value;
-            const address = document.getElementById("cust-address").value;
-
-            if(!name || !phone || !address) {
-                alert("Please fill in all delivery address details!");
+        // Launches the Patient Details, Hospital, Payment Method & PDF Bill Generator
+        function startBillingCheckout() {
+            let cart = getGroupedCart();
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add medicines from the Medicines page first.");
                 return;
             }
 
-            // Save address temporarily
-            localStorage.setItem("careConnectPhone", phone);
-            localStorage.setItem("careConnectAddress", address);
-
-            closeModals();
-            document.getElementById("payment-modal").style.display = "flex";
-        }
-
-        function closeModals() {
-            document.getElementById("address-modal").style.display = "none";
-            document.getElementById("payment-modal").style.display = "none";
-        }
-
-        function completeCheckout() {
-            const selectedPayment = document.querySelector('input[name="payment"]:checked').value;
-
-            closeModals();
-
-            if (selectedPayment === "COD") {
-                alert("Thanks for choosing Care Connect. Your order has been placed successfully!");
+            if (window.CareConnectBilling && typeof CareConnectBilling.openCheckout === "function") {
+                CareConnectBilling.openCheckout(cart);
             } else {
-                alert("Payment Done Successfully via " + selectedPayment + "! Thank you for trusting Care Connect.");
+                alert("Billing script could not load. Please check that careconnect-billing.js is saved in the same folder as cart.html.");
             }
+        }
 
-            clearCart(); // Empties cart after successful checkout
+        // Runs automatically right after payment succeeds
+        window.onCareConnectPaymentComplete = function(invoice) {
+            clearCart();
+            updateLastBillBanner();
+        };
+
+        function updateLastBillBanner() {
+            let bills = JSON.parse(localStorage.getItem("careConnectBills") || "[]");
+            let bar = document.getElementById("last-bill-bar");
+            if (bills.length > 0) {
+                let latest = bills[0];
+                document.getElementById("last-bill-text").innerText =
+                    "Last Paid Bill: " + latest.invoiceNo + " (₹" + Number(latest.grandTotal).toFixed(2) + " via " + latest.paymentMethod + ")";
+                bar.classList.add("show");
+            } else {
+                bar.classList.remove("show");
+            }
+        }
+
+        function downloadLastBillAgain() {
+            let bills = JSON.parse(localStorage.getItem("careConnectBills") || "[]");
+            if (bills.length > 0 && window.CareConnectBilling) {
+                CareConnectBilling.downloadPDF(bills[0]);
+            }
         }
     </script>
+
+    <!-- Care Connect PDF Bill Generator Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.9/jspdf.plugin.autotable.min.js"></script>
+    <script src="careconnect-billing.js"></script>
 
 </body>
 </html>
