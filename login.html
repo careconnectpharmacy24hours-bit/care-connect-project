@@ -14,9 +14,16 @@
 
     <style>
         body {
-            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;
-            background-color: #000; font-family: Arial, sans-serif;
-            position: relative; z-index: 1;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            position: relative;
+            z-index: 1;
         }
         
         body::before {
@@ -31,8 +38,15 @@
         }
 
         .login-box {
-            background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            width: 100%; max-width: 400px; text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            margin: auto 16px;
+            box-sizing: border-box;
         }
         .login-box h1 { color: #007bff; margin-bottom: 25px; font-size: 26px; }
         .login-input {
@@ -45,7 +59,18 @@
         }
         .toggle-link { margin-top: 20px; font-size: 14px; color: #555; }
         .toggle-link a { color: #007bff; text-decoration: none; font-weight: bold; cursor: pointer; }
-        .extra-fields { display: none; } 
+        .extra-fields { display: none; }
+        .cc-credit-footer {
+            width: 100%;
+            padding: 14px 20px;
+            text-align: center;
+            background: rgba(10, 15, 28, 0.82);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f8fafc;
+            font-size: 13.5px;
+            line-height: 1.6;
+            box-sizing: border-box;
+        }
     </style>
 </head>
 <body>
@@ -70,6 +95,10 @@
             Don't have an account? <a onclick="toggleMode()">Create a new account</a>
         </p>
     </div>
+
+    <footer class="cc-credit-footer">
+        This website developed by <strong>JASWANTH, DEEPIKA, RAMYA, PRABHU CHARAN</strong> from <strong>VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</strong>.
+    </footer>
 
     <script>
         let isLogin = true;

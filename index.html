@@ -7,8 +7,9 @@
     <style>
         body {
             margin: 0;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             background-color: #000;
@@ -21,7 +22,7 @@
             content: "";
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background-image: url('image/logo.png'); 
+            background-image: url('image/logo.png');
             background-size: cover;
             background-position: center;
             opacity: 0.5;
@@ -30,6 +31,8 @@
         .landing-box {
             text-align: center;
             color: white;
+            margin: auto 0;
+            padding: 24px;
         }
         .landing-box h1 {
             font-size: 55px;
@@ -47,9 +50,20 @@
             cursor: pointer;
             text-decoration: none;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            display: inline-block;
         }
         .get-started-btn:hover {
             background-color: #0056b3;
+        }
+        .cc-credit-footer {
+            width: 100%;
+            padding: 14px 20px;
+            text-align: center;
+            background: rgba(10, 15, 28, 0.78);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f8fafc;
+            font-size: 13.5px;
+            line-height: 1.6;
         }
     </style>
 </head>
@@ -58,5 +72,9 @@
         <h1>CARE CONNECT</h1>
         <a href="login.html" class="get-started-btn">Get Started</a>
     </div>
+
+    <footer class="cc-credit-footer">
+        This website developed by <strong>JASWANTH, DEEPIKA, RAMYA, PRABHU CHARAN</strong> from <strong>VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</strong>.
+    </footer>
 </body>
 </html>
