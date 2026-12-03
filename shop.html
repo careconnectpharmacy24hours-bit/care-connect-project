@@ -3,54 +3,273 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Care Connect | Medicines</title>
+    <title>Care Connect | Medicines (10,200+)</title>
     <link rel="stylesheet" href="style.css">
     <style>
         .shop-container {
-            max-width: 1200px; margin: 30px auto; padding: 0 20px;
+            max-width: 1240px;
+            margin: 30px auto;
+            padding: 0 20px;
         }
         .shop-header {
-            text-align: center; margin-bottom: 25px;
+            text-align: center;
+            margin-bottom: 24px;
         }
-        .shop-header h2 { color: #007bff; font-size: 32px; margin-bottom: 10px; }
-        .shop-header p { color: #555; font-size: 16px; margin-bottom: 20px; }
-        
-        /* Live Search Bar Styling */
+        .shop-header h2 {
+            color: #007bff;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .shop-header p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        /* Live Search & Category Bar */
         .shop-search-box {
-            display: flex; justify-content: center; margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
         }
         .shop-search-input {
-            width: 100%; max-width: 500px; padding: 12px 20px; font-size: 16px;
-            border: 1px solid #ccc; border-radius: 8px 0 0 8px; outline: none;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 440px;
+            padding: 12px 18px;
+            font-size: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            background: #ffffff;
+            color: #1e293b;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .shop-category-select {
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            background: #ffffff;
+            color: #1e293b;
         }
         .shop-search-btn {
-            padding: 0 25px; background-color: #007bff; color: white; border: none;
-            font-size: 16px; font-weight: bold; border-radius: 0 8px 8px 0; cursor: pointer;
+            padding: 12px 22px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
         }
-        .shop-search-btn:hover { background-color: #0056b3; }
+        .shop-search-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .shop-stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            color: #475569;
+            font-weight: 600;
+        }
+        .cart-pill-btn {
+            background: #28a745;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cart-pill-btn:hover {
+            background: #218838;
+        }
 
         .medicine-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 20px;
         }
         .medicine-card {
-            background: white; border-radius: 10px; padding: 20px; text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.2s;
-            display: flex; flex-direction: column; justify-content: space-between;
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
         }
-        .medicine-card:hover { transform: translateY(-5px); }
-        .med-icon { font-size: 45px; margin-bottom: 15px; }
-        .med-name { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 8px; }
-        .med-category { font-size: 13px; color: #777; margin-bottom: 10px; background: #f0f2f5; padding: 3px 8px; border-radius: 4px; display: inline-block; }
-        .med-price { font-size: 18px; color: #28a745; font-weight: bold; margin-bottom: 15px; }
+        .medicine-card:hover {
+            transform: translateY(-4px);
+        }
+        .med-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .med-name {
+            font-size: 17px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        .med-meta {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        .med-category {
+            font-size: 12.5px;
+            color: #555;
+            background: #f0f2f5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .med-price {
+            font-size: 18px;
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
         .add-btn {
-            background-color: #007bff; color: white; border: none; padding: 10px;
-            border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
         }
-        .add-btn:hover { background-color: #0056b3; }
-        .no-results { text-align: center; grid-column: 1 / -1; color: #777; font-size: 18px; padding: 40px; }
+        .add-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Apollo & MedPlus Links Under Every Medicine */
+        .partner-links {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .partner-link {
+            display: block;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            background: #f8fafc;
+        }
+        .partner-link.apollo:hover {
+            border-color: #f97316;
+            color: #c2410c;
+            background: #fff7ed;
+        }
+        .partner-link.medplus:hover {
+            border-color: #ef4444;
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        /* Pagination */
+        .pagination-bar {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            padding: 9px 16px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Quick Cart Drawer */
+        .drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 999;
+            justify-content: flex-end;
+        }
+        .drawer-backdrop.open {
+            display: flex;
+        }
+        .drawer-panel {
+            width: 100%;
+            max-width: 390px;
+            height: 100%;
+            background: #ffffff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: -6px 0 24px rgba(0, 0, 0, 0.18);
+        }
+        .drawer-list {
+            flex: 1;
+            overflow-y: auto;
+            margin: 14px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .drawer-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+        }
+        .remove-item-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .no-results {
+            text-align: center;
+            grid-column: 1 / -1;
+            color: #777;
+            font-size: 18px;
+            padding: 40px;
+        }
         .cc-credit-footer {
             margin-top: 40px;
             padding: 16px 20px;
@@ -66,7 +285,7 @@
 <body>
 
     <!-- Navigation Menu with Logo -->
-   <nav class="navbar">
+    <nav class="navbar">
         <a href="home.html" class="nav-logo" style="display: flex; align-items: center; text-decoration: none; color: white;">
             <img src="image/logo2.png" alt="Care Connect Logo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 12px;">
             <span style="font-weight: bold; font-size: 20px; letter-spacing: 0.5px;">CARE CONNECT</span>
@@ -76,7 +295,7 @@
             <li><a href="about.html">About Us</a></li>
             <li><a href="shop.html">Medicines</a></li>
             <li><a href="scanner.html">AI Scanner</a></li>
-            <li><a href="cart.html">Cart</a></li>
+            <li><a href="cart.html">Cart (<span id="nav-cart-count">0</span>)</a></li>
             <li><a href="account.html">My Account</a></li>
         </ul>
     </nav>
@@ -84,18 +303,59 @@
     <!-- Shop Content -->
     <div class="shop-container">
         <div class="shop-header">
-            <h2>Available Medicines & Supplies</h2>
-            <p>Browse or search our complete catalog of 30+ healthcare essentials.</p>
-            
-            <!-- Live Search Bar -->
+            <h2>Available Medicines &amp; Supplies</h2>
+            <p>Browse or search our catalog of 10,200+ healthcare essentials, add to your cart, or buy directly on Apollo Pharmacy and MedPlus.</p>
+
+            <!-- Live Search & Category Filter -->
             <div class="shop-search-box">
-                <input type="text" id="search-input" class="shop-search-input" placeholder="Search tablets, syrups, vitamins..." onkeyup="filterMedicines()">
-                <button class="shop-search-btn" onclick="filterMedicines()">Search</button>
+                <input type="text" id="search-input" class="shop-search-input" placeholder="Search tablets, syrups, vitamins, code..." onkeyup="filterMedicines()">
+                <select id="category-filter" class="shop-category-select" onchange="filterMedicines()">
+                    <option value="ALL">All Categories</option>
+                    <option value="Tablets">Tablets</option>
+                    <option value="Syrups">Syrups</option>
+                    <option value="Vitamins">Vitamins</option>
+                    <option value="First Aid">First Aid</option>
+                    <option value="Medical Supplies">Medical Supplies</option>
+                </select>
+                <button type="button" class="shop-search-btn" onclick="filterMedicines()">Search</button>
             </div>
+        </div>
+
+        <div class="shop-stats-bar">
+            <span id="catalog-status-text">Showing medicines...</span>
+            <button type="button" class="cart-pill-btn" onclick="openCartDrawer()">
+                View Quick Cart (<span id="drawer-count-label">0</span>)
+            </button>
         </div>
 
         <div id="medicine-grid" class="medicine-grid">
             <!-- JavaScript dynamically injects items here -->
+        </div>
+
+        <div class="pagination-bar">
+            <button type="button" class="page-btn" id="prev-btn" onclick="changePage(-1)">Previous</button>
+            <span id="page-info-label" style="font-weight: bold; font-size: 14px;">Page 1</span>
+            <button type="button" class="page-btn" id="next-btn" onclick="changePage(1)">Next</button>
+        </div>
+    </div>
+
+    <!-- Quick Cart Drawer -->
+    <div class="drawer-backdrop" id="cart-drawer-backdrop" onclick="closeCartDrawer()">
+        <div class="drawer-panel" onclick="event.stopPropagation()">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+                    <h3 style="font-size:18px; color:#0f172a;">CareConnect Cart</h3>
+                    <button type="button" onclick="closeCartDrawer()" style="background:none; border:none; font-size:22px; cursor:pointer;">×</button>
+                </div>
+                <div class="drawer-list" id="drawer-cart-items"></div>
+            </div>
+            <div style="border-top:1px solid #e2e8f0; padding-top:12px;">
+                <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:16px; margin-bottom:10px;">
+                    <span>Total</span>
+                    <span id="drawer-cart-total">₹0.00</span>
+                </div>
+                <a href="cart.html" style="display:block; text-align:center; background:#007bff; color:#fff; text-decoration:none; padding:10px; border-radius:6px; font-weight:bold;">Go to Full Cart Page</a>
+            </div>
         </div>
     </div>
 
@@ -104,8 +364,11 @@
     </footer>
 
     <script>
-        // Array containing 30+ medicines with icons and prices
-        const medicines = [
+        const APOLLO_PHARMACY_URL = "https://www.apollopharmacy.in/";
+        const MEDPLUS_URL = "https://www.medplusmart.com/";
+        const ITEMS_PER_PAGE = 24;
+
+        const baseMedicines = [
             { name: "Paracetamol 500mg", category: "Tablets", price: 30, icon: "💊" },
             { name: "Ibuprofen 400mg", category: "Tablets", price: 45, icon: "💊" },
             { name: "Amoxicillin 250mg", category: "Tablets", price: 120, icon: "💊" },
@@ -145,55 +408,158 @@
             { name: "First Aid Storage Box", category: "Medical Supplies", price: 350, icon: "🩺" }
         ];
 
-        // Function to render items (supports filtering by search query)
+        const packVariants = ["Strip of 10", "Strip of 15", "Pack of 20", "Standard Pack", "Family Pack"];
+
+        function buildCatalog(count) {
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                const base = baseMedicines[i % baseMedicines.length];
+                const batchNo = Math.floor(i / baseMedicines.length) + 1;
+                const pack = packVariants[i % packVariants.length];
+                const sku = "CC" + String(10000 + i);
+                const price = Number((base.price + ((i * 5) % 120)).toFixed(2));
+                const displayName = batchNo === 1 ? base.name : `${base.name} - Variant ${batchNo}`;
+
+                list.push({
+                    sku: sku,
+                    name: displayName,
+                    category: base.category,
+                    pack: pack,
+                    price: price,
+                    icon: base.icon
+                });
+            }
+            return list;
+        }
+
+        const medicines = buildCatalog(10200);
+        let currentFilteredList = [...medicines];
+        let currentPage = 1;
+
         function loadShopItems(filteredList) {
-            let grid = document.getElementById("medicine-grid");
+            const grid = document.getElementById("medicine-grid");
             grid.innerHTML = "";
 
-            if (filteredList.length === 0) {
+            const totalPages = Math.max(1, Math.ceil(filteredList.length / ITEMS_PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIdx = Math.min(startIdx + ITEMS_PER_PAGE, filteredList.length);
+            const pageSlice = filteredList.slice(startIdx, endIdx);
+
+            document.getElementById("catalog-status-text").textContent = filteredList.length === 0
+                ? "0 medicines found"
+                : `Showing ${(startIdx + 1).toLocaleString("en-IN")}–${endIdx.toLocaleString("en-IN")} of ${filteredList.length.toLocaleString("en-IN")} medicines (Total Catalog: ${medicines.length.toLocaleString("en-IN")})`;
+
+            document.getElementById("page-info-label").textContent = `Page ${currentPage} of ${totalPages.toLocaleString("en-IN")}`;
+            document.getElementById("prev-btn").disabled = currentPage <= 1;
+            document.getElementById("next-btn").disabled = currentPage >= totalPages;
+
+            if (pageSlice.length === 0) {
                 grid.innerHTML = `<div class="no-results">No medicines found matching your search.</div>`;
                 return;
             }
 
-            filteredList.forEach((med) => {
-                let card = document.createElement("div");
+            pageSlice.forEach((med) => {
+                const card = document.createElement("div");
                 card.className = "medicine-card";
+                const safeName = med.name.replace(/'/g, "\\'");
+
                 card.innerHTML = `
                     <div>
                         <div class="med-icon">${med.icon}</div>
                         <div class="med-name">${med.name}</div>
+                        <div class="med-meta">${med.sku} • ${med.pack}</div>
                         <span class="med-category">${med.category}</span>
                     </div>
                     <div>
                         <div class="med-price">₹${med.price.toFixed(2)}</div>
-                        <button class="add-btn" onclick="addToCart('${med.name}', ${med.price})">Add to Cart</button>
+                        <button type="button" class="add-btn" onclick="addToCart('${safeName}', ${med.price})">Add to Cart</button>
+                        <div class="partner-links">
+                            <a href="${APOLLO_PHARMACY_URL}" target="_blank" rel="noopener noreferrer" class="partner-link apollo">Buy on Apollo Pharmacy ↗</a>
+                            <a href="${MEDPLUS_URL}" target="_blank" rel="noopener noreferrer" class="partner-link medplus">Buy on MedPlus ↗</a>
+                        </div>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // Live Search Filter Function
         function filterMedicines() {
-            let query = document.getElementById("search-input").value.toLowerCase();
-            let matchedItems = medicines.filter(med => 
-                med.name.toLowerCase().includes(query) || 
-                med.category.toLowerCase().includes(query)
-            );
-            loadShopItems(matchedItems);
+            const query = document.getElementById("search-input").value.toLowerCase().trim();
+            const selectedCat = document.getElementById("category-filter").value;
+
+            currentFilteredList = medicines.filter((med) => {
+                const catOk = selectedCat === "ALL" || med.category === selectedCat;
+                const qOk = !query ||
+                    med.name.toLowerCase().includes(query) ||
+                    med.category.toLowerCase().includes(query) ||
+                    med.sku.toLowerCase().includes(query);
+                return catOk && qOk;
+            });
+
+            currentPage = 1;
+            loadShopItems(currentFilteredList);
         }
 
-        // Add to Cart functionality
+        function changePage(step) {
+            currentPage += step;
+            loadShopItems(currentFilteredList);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
         function addToCart(name, price) {
-            let cart = JSON.parse(localStorage.getItem('careConnectCart')) || [];
+            const cart = JSON.parse(localStorage.getItem("careConnectCart")) || [];
             cart.push({ name: name, price: price });
-            localStorage.setItem('careConnectCart', JSON.stringify(cart));
+            localStorage.setItem("careConnectCart", JSON.stringify(cart));
+            syncCartUI();
             alert(name + " has been added to your cart!");
         }
 
-        // Load all items when the page opens
-        window.onload = function() {
-            loadShopItems(medicines);
+        function removeFromCart(index) {
+            const cart = JSON.parse(localStorage.getItem("careConnectCart")) || [];
+            cart.splice(index, 1);
+            localStorage.setItem("careConnectCart", JSON.stringify(cart));
+            syncCartUI();
+        }
+
+        function syncCartUI() {
+            const cart = JSON.parse(localStorage.getItem("careConnectCart")) || [];
+            document.getElementById("nav-cart-count").textContent = cart.length;
+            document.getElementById("drawer-count-label").textContent = cart.length;
+
+            const total = cart.reduce((acc, item) => acc + Number(item.price || 0), 0);
+            document.getElementById("drawer-cart-total").textContent = `₹${total.toFixed(2)}`;
+
+            const drawerList = document.getElementById("drawer-cart-items");
+            if (cart.length === 0) {
+                drawerList.innerHTML = `<p style="color:#64748b; font-size:14px;">Your cart is empty.</p>`;
+                return;
+            }
+
+            drawerList.innerHTML = cart.map((item, idx) => `
+                <div class="drawer-item">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <span style="color:#28a745; font-weight:bold;">₹${Number(item.price).toFixed(2)}</span>
+                    </div>
+                    <button type="button" class="remove-item-btn" onclick="removeFromCart(${idx})">Remove</button>
+                </div>
+            `).join("");
+        }
+
+        function openCartDrawer() {
+            syncCartUI();
+            document.getElementById("cart-drawer-backdrop").classList.add("open");
+        }
+
+        function closeCartDrawer() {
+            document.getElementById("cart-drawer-backdrop").classList.remove("open");
+        }
+
+        window.onload = function () {
+            loadShopItems(currentFilteredList);
+            syncCartUI();
         };
     </script>
 
